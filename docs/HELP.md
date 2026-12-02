@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.165.20261201**
+**Applies to FreePair v0.166.20261201**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -1112,17 +1112,19 @@ above the upper limit cannot be saved; invalid imported settings warn without
 preventing the event from opening.
 
 The **Overview** holds settings, not a player list. On **Roster**, an
-out-of-range **Rating** turns blue immediately; hover for the inclusive limits
-and reason. An amber **?** beside a zero rating means an unrated restriction
-cannot be verified from that number alone. Adding or importing a player who
-falls outside the range shows an advisory without rejecting the player. When
-adding manually, **Add** first warns if the pairing rating is out of range:
+out-of-range **Rating** turns red immediately; hover to see whether it is below
+or above the inclusive rating range. The tooltip notes that this is advisory
+and will not block pairing. An amber **?** beside a zero rating means an unrated
+restriction cannot be verified from that number alone. Adding or importing a
+player who falls outside the range shows an advisory without rejecting the
+player. When adding manually, **Add** first warns if the pairing rating is out of range:
 **Continue to add** accepts the player, while **Cancel** returns to the same
 Add form with its entries intact so you can change the rating or choose another
-player. Imported players are flagged on the Roster. **ID and Rating → Refresh Ratings** updates the same check when the
-pairing rating changes; a refresh is not required before a positive rating is
-flagged. A refreshed rating outside the limits shows a blue check instead of a
-green one; hover for the refresh and limit details. Before **Start Pairing R1**
+player. Imported players are flagged on the Roster. **ID and Rating → Refresh
+Ratings** updates the same check when the pairing rating changes; a refresh is
+not required before a positive rating is flagged. A successful refresh keeps
+its green check even when the rating is out of range; only the rating turns
+red. Hover for the refresh and limit details. Before **Start Pairing R1**
 opens its settings, a separate advisory dialog counts out-of-range players,
 shows the inclusive range, and offers a collapsible table of names and pairing
 ratings, with a reason such as "Above upper limit" or "Below lower limit".
@@ -6625,7 +6627,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.165.20261201**. It is updated whenever a
+This guide describes FreePair **v0.166.20261201**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
