@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.164.20261116**
+**Applies to FreePair v0.165.20261201**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -1099,6 +1099,40 @@ Everything saves as you type, on whichever tab you are on.
 
 Each section is paired independently and has its own roster, rounds,
 standings and prizes.
+
+**Overview → Rating Limit** shows the section's advisory entry-fee settings:
+**Allow Unrated Player** and inclusive **Lower rating limit** / **Upper rating
+limit**. Checkbox changes save immediately; a typed limit saves when you press
+Enter or leave the field. Invalid bounds show an error and do not save until
+corrected. FreePair checks the
+**Rating** used for pairing, regardless of the separate "Rating limit type"
+stored in the NA Chess Hub file. That type is preserved on save, but is not
+displayed or used for these checks for now. Negative limits or a lower limit
+above the upper limit cannot be saved; invalid imported settings warn without
+preventing the event from opening.
+
+The **Overview** holds settings, not a player list. On **Roster**, an
+out-of-range **Rating** turns blue immediately; hover for the inclusive limits
+and reason. An amber **?** beside a zero rating means an unrated restriction
+cannot be verified from that number alone. Adding or importing a player who
+falls outside the range shows an advisory without rejecting the player. When
+adding manually, **Add** first warns if the pairing rating is out of range:
+**Continue to add** accepts the player, while **Cancel** returns to the same
+Add form with its entries intact so you can change the rating or choose another
+player. Imported players are flagged on the Roster. **ID and Rating → Refresh Ratings** updates the same check when the
+pairing rating changes; a refresh is not required before a positive rating is
+flagged. A refreshed rating outside the limits shows a blue check instead of a
+green one; hover for the refresh and limit details. Before **Start Pairing R1**
+opens its settings, a separate advisory dialog counts out-of-range players,
+shows the inclusive range, and offers a collapsible table of names and pairing
+ratings, with a reason such as "Above upper limit" or "Below lower limit".
+The violation list opens expanded, with up to five players visible
+without scrolling. You can collapse it or drag column edges to resize them.
+Unable-to-verify checks appear separately. Choose **Continue to Pair**
+to proceed normally, or **Cancel** to leave pairing without starting. The
+review appears again if the roster or limits change before pairing. **Pair all
+sections** summarizes selected round-1 sections. **Pair stays available**:
+limits never withdraw, move or exclude anyone.
 
 - **➕ Add section** creates one. You choose the number of rounds, the
   pairing kind (Swiss or round robin) and which rating is used.
@@ -6591,7 +6625,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.164.20261116**. It is updated whenever a
+This guide describes FreePair **v0.165.20261201**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
