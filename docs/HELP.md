@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.166.20261201**
+**Applies to FreePair v0.167.20261204**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -252,7 +252,9 @@ The controls at the right-hand end of the same row include:
   it never shows the token or account ID. For a "not valid yet" or "expired"
   reason, the status shows the signed start or expiry in UTC and this
   computer's current UTC **and local** date and time (including its local
-  UTC offset). Confirm the displayed computer time is correct. The message
+  UTC offset). FreePair tolerates up to three hours of difference before the
+  signed start time, but never extends the signed expiry or membership expiry.
+  Confirm the displayed computer time is correct. The message
   gives clock-sync steps for the current operating system and tells you to
   select **Refresh entitlement** after correcting the clock. A signed
   entitlement is limited by its signed expiry and the membership expiry;
@@ -6627,7 +6629,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.166.20261201**. It is updated whenever a
+This guide describes FreePair **v0.167.20261204**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
