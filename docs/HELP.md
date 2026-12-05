@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.168.20261204**
+**Applies to FreePair v0.169.20261205**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -4388,33 +4388,34 @@ scrolling through every browser's instructions. Start sharing first if no links
 are listed; pairing links do not require scoreboard sharing.
 `localhost` works only on the FreePair computer. Do not reveal or type private
 login details or a TD PIN on a public TV.
-**Pairing sharing** contains the NACH destination, **NA Chess Hub URL**,
+**Pairing sharing** shows **Publish pairings and results to NA Chess Hub**,
 editable Event ID and Passcode, **Auto-publish** choices, **Publish now** and
-**Delete Pairing from NA Chess Hub**.
-tab and under **Settings → NA Chess Hub**. Event ID and Passcode changes save to
-this event's `.sjson` file when you leave either field; if both are initially
-blank, enter both before leaving the second field. The passcode is masked
-until you select the eye icon in its field, including while scoreboard sharing
-is running; stop sharing to edit credentials. You can also edit them on the
-Event tab. Auto-publish choices save to the event when clicked.
-With a valid NACH URL and Event ID, the calculated pairing-page address
-appears as a clickable link. **Copy link**, **Open in browser**, and
-**Publish now** and **Delete Pairing from NA Chess Hub** sit together in the row beneath it.
-It updates as you edit either field; the page may not exist until published.
-Event and pairing links use the event's selected NA Chess Hub URL (shown in
-Share or Publish and inherited from Settings when the event opens):
-`nachesshub.com`, `www.nachesshub.com`, or `ppe.nachesshub.com` if selected.
-New installs default to `https://www.nachesshub.com`; an address you already
-saved, including `https://nachesshub.com`, stays as you set it.
-For the official `www` and bare hosts, account sign-in follows that same saved
-host after you sign in again; changing the host removes the previous FreePair
-sign-in. Event subdomains remain publishing-only hosts.
-The pairing and scoreboard QR codes on printed reports use that host too.
-FreePair opens them in your default browser, which may use a different
-signed-in profile from the one you use in FreePair.
-The URL must be HTTPS on `nachesshub.com` or one of its subdomains, with
-no path, query, or embedded credentials. Settings refuses to save an
-invalid URL, and Publish refuses to upload to one.
+**Delete Pairing from NA Chess Hub**. The host comes only from
+**Settings → NA Chess Hub → NA Chess Hub URL**; the Share window and the
+separate Publish dialog have no destination or URL fields. Event ID and
+Passcode changes save to this event's `.sjson` file when you leave either
+field; if both are initially blank, enter both before leaving the second
+field. The passcode is masked until you select the eye icon in its field,
+including while scoreboard sharing is running; stop sharing to edit
+credentials. You can also edit them on the Event tab. Auto-publish choices
+save to the event when clicked.
+With a valid app-wide NACH URL and Event ID, the calculated pairing-page
+address appears as a clickable link. **Copy link**, **Open in browser**,
+**Publish now** and **Delete Pairing from NA Chess Hub** sit beneath it.
+The preview updates when the Event ID or the saved Settings URL changes;
+the page may not exist until published. Event, pairing and scoreboard links
+use the same saved Settings URL: `nachesshub.com`, `www.nachesshub.com`, or a
+NACH subdomain such as `ppe.nachesshub.com` if selected. New installs
+default to `https://www.nachesshub.com`; a previously saved host stays as
+set. Changing the Settings URL updates an already-open event and stops
+active scoreboard sharing and hosted results entry; start sharing again
+on the new host. Official `www` and bare hosts also serve account sign-in;
+Hub subdomains remain publishing-only. The pairing and scoreboard QR codes
+on printed reports use the same host. FreePair opens links in your default
+browser, which may use a different signed-in profile. The URL must be HTTPS
+on `nachesshub.com` or a subdomain, with no path, query, or embedded
+credentials. Settings refuses to save an invalid URL, and publishing
+refuses to upload to one.
 **Publish now** saves any pending credential edits before uploading the event
 file and its results JSON. **Delete Pairing from NA Chess Hub** asks for
 confirmation, then deletes only the published pairing/results JSON for the
@@ -4438,14 +4439,14 @@ status. **Close** remains at the bottom of the window. When sharing is stopped,
 the public scoreboard using this event's saved Event ID and upload passcode.
 It does not delete the local event file or its credentials. Start sharing again
 to republish the scoreboard. It also has an **Enable Results Entering** setting.
-**NA Chess Hub URL**
-shows the same app-wide address as **Settings → NA Chess Hub**. Edit it here while
-sharing is stopped; leaving the field saves it for future events and makes the
-current event use that service. Use only an HTTPS service you trust. Set
-**Seconds on each screen** (2–120) next to the shorter NACH URL field; leaving
-the control saves this event's timing
-in its `.sjson` file. This is the same setting as **Timing → Seconds on each
-screen** in Live Score Board setup. **Include previous rounds** saves to the same file as soon
+The NA Chess Hub URL for the scoreboard is set only under
+**Settings → NA Chess Hub → NA Chess Hub URL**; the Share window has no
+separate URL field. If you change it while sharing is active, the current
+sharing session stops. Start sharing again on the newly selected host.
+Set **Seconds on each screen** (2–120); leaving the control saves this
+event's timing in its `.sjson` file. This is the same setting as
+**Timing → Seconds on each screen** in Live Score Board setup.
+**Include previous rounds** saves to the same file as soon
 as you click it. Previous rounds with recorded results appear on NACH only; the
 local board still shows the current round. The option is on for new events,
 including events created from a NA Chess Hub roster. A registry seed with an
@@ -4813,27 +4814,22 @@ other listed addresses when the laptop has both Wi-Fi and Ethernet or a dock.
 connection with your NACH deployment. Player-account result entry is not enabled.
 LAN sharing remains independent. NACH public publishing and hosted results
 share one event-scoped ownership session, even when results entry is disabled.
-Only one FreePair instance can share an event with NACH at a time. To use a
-staging or other NACH deployment for a disposable event, set
-**Settings → NA Chess Hub
-→ NA Chess Hub URL** or **Share → Scoreboard Sharing → NA Chess Hub URL** to
-that deployment's HTTPS origin (for example, `https://stage.nachesshub.com`).
-Only `nachesshub.com` and its subdomains are accepted; a different domain
-is rejected without saving or uploading.
-Both controls edit the same app-wide setting; Share also updates the open event's
-publishing URL. Use only a service you trust with the
-event's upload passcode and result-entry credentials; a path, query, URL-embedded
-credentials or an HTTP URL is not accepted for sharing. New and opened events
-inherit that URL for scoreboard sharing and hosted TD results entry;
-**View on NACH** and registry event links also point to the selected service.
-Changing the URL in Settings alone does not change an already-open event's
-publishing URL; Share or the Publish dialog can change it without reopening.
-Account sign-in, membership verification, **My Events** and account-authorized
-downloads always use the official `https://www.nachesshub.com` service.
-Changing the event URL does not change the signed-in account or make events
-on a staging service available through **My Events**. Use a staging event
-passcode for staging files and publishing; FreePair never sends the official
-account token to a configurable service.
+Only one FreePair instance can share an event with NACH at a time.
+To use a staging or other NACH deployment for a disposable event, set
+**Settings → NA Chess Hub → NA Chess Hub URL** to its HTTPS origin
+(for example, `https://stage.nachesshub.com`). Only `nachesshub.com` and
+its subdomains are accepted; a different domain is rejected without saving
+or uploading. The app-wide URL applies to every open event, including
+publishing, scoreboard sharing, hosted TD results entry and public links.
+Changing it while sharing stops the existing session on the old host;
+start sharing again on the new host. Use only a service you trust with the
+event upload passcode and result-entry credentials; paths, queries,
+URL-embedded credentials and HTTP URLs are not accepted.
+Account sign-in, membership verification and **My Events** follow the
+selected official bare or `www` host. Staging and other subdomains are
+publishing-only: account sign-in stays on official `www`, and FreePair
+never sends its account token to a configurable subdomain. Use a staging
+event passcode for staging files and publishing.
 
 Save the event locally and open **Share → Scoreboard Sharing → Share Scoreboard
 on NAChessHub**. **Enable Results Entering** is checked by default; uncheck it
@@ -5786,7 +5782,7 @@ Publishing puts pairings and results on the event's public page so
 players can follow along. You can set new events to publish
 automatically under **⚙ Settings → NA Chess Hub**.
 
-To update NACH after scoring, open **F7 Publish pairings and results online**
+To update NACH after scoring, open **F7 Publish pairing and results to NA Chess Hub**
 and enable **Automatically publish results when an individual game result is
 entered**. FreePair saves the result first, then uploads the refreshed
 pairing/results JSON in the background. Results entered on the TD computer or
@@ -6640,7 +6636,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.168.20261204**. It is updated whenever a
+This guide describes FreePair **v0.169.20261205**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
