@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.167.20261204**
+**Applies to FreePair v0.168.20261204**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -306,7 +306,15 @@ To log in, select **Log in** to the left of Settings, choose **Log in to
 NA Chess Hub**, and finish signing in through your browser. Clicking **Log in**
 always opens an explicit NA Chess Hub sign-in page so you can choose the account,
 even if your browser was already signed in as someone else. A saved FreePair
-sign-in can still be restored quietly when the app starts. To purchase or
+sign-in can still be restored quietly when the app starts. For the official
+hosts `nachesshub.com` and `www.nachesshub.com`, account sign-in uses the
+**NA Chess Hub URL** selected in Settings, just as published pairing links do.
+Switching between those hosts removes FreePair's saved sign-in; sign in again
+on the new host. My Portal, membership links and signed-access requests use
+the same official account host. Other subdomains, such as PPE, may be used for
+publishing but not account sign-in: the account stays on the official `www`
+host and Settings shows a warning. A browser signed in on `www` may not be
+signed in on the separate `nachesshub.com` host. To purchase or
 renew, select **Help → Using FreePair → Other events → Purchase membership**
 and complete the purchase on NA Chess Hub; existing members can skip the
 purchase. Then select **NA Chess Hub → Account status → Refresh entitlement**;
@@ -4398,6 +4406,9 @@ Share or Publish and inherited from Settings when the event opens):
 `nachesshub.com`, `www.nachesshub.com`, or `ppe.nachesshub.com` if selected.
 New installs default to `https://www.nachesshub.com`; an address you already
 saved, including `https://nachesshub.com`, stays as you set it.
+For the official `www` and bare hosts, account sign-in follows that same saved
+host after you sign in again; changing the host removes the previous FreePair
+sign-in. Event subdomains remain publishing-only hosts.
 The pairing and scoreboard QR codes on printed reports use that host too.
 FreePair opens them in your default browser, which may use a different
 signed-in profile from the one you use in FreePair.
@@ -6629,7 +6640,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.167.20261204**. It is updated whenever a
+This guide describes FreePair **v0.168.20261204**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
