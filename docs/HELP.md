@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.170.20261206**
+**Applies to FreePair v0.171.20261206**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -145,8 +145,8 @@ first.
 
 ### The main window
 
-There are no tabs. The window shows the event you have open, and a single
-toolbar runs across the top of it.
+There are no app-level tabs. The window shows the event you have open,
+with a single toolbar tucked just below the window title bar.
 
 The event commands — **New**, **Open**, **Save**, **Close**, **Edit**,
 **Sections**, **Rosters** and **Pairing** — run from the left.
@@ -176,7 +176,7 @@ submenu appears only when a section is selected. **Publish Pairing to NA Chess
 Hub**, **Delete Pairing from NA Chess Hub**, and **Export Report** (USCF, FIDE,
 NWSRS, PGN headers or engine TRF) remain at the top level. Roster sync is in
 **Rosters** and section merging is in **Sections**. The section toolbar still
-has **Pairing - Section**.
+has a **Pairings** menu.
 
 **Sections → Full Point Bye Side Sections** creates a side-game section from
 players awarded a full-point bye in the *trailing paired round* of each
@@ -197,7 +197,7 @@ The controls at the right-hand end of the same row include:
   (opens the Live Score Board setup dialog, which can also close a running
   board) and **Scoreboard → Share Scoreboard to NACH** (opens the same Share
   window as the Share button, on Scoreboard Sharing). **Popup Windows** offers
-  read-only Roster, Pairings, Standings, Wall Charts and Prizes windows. Choose
+  read-only Roster, Byes & Withdrawals, Pairings, Standings, Wall Charts and Prizes windows. Choose
   which sections to open; each window updates as the event changes. **QR Codes**
   at the bottom opens the QR tab in Share.
 - **Share**, marked by three connected dots, shares the scoreboard with
@@ -209,8 +209,10 @@ The controls at the right-hand end of the same row include:
   use **Print as PDF** on its tab.
 - View, Share and Print show an icon and text when there is room. In the toolbar's
   compact mode, labels hide but icons and tooltips remain. Hover for the full
-  action name. The section toolbar also shows only icons on narrow screens,
-  keeping its menus on one row.
+  action name. Section tabs place their commands directly below the tab strip
+  in a slim bar with equal-width buttons. If the labelled buttons do not fit,
+  the bar switches to icons and keeps the tooltips. On very narrow windows
+  controls can wrap so the commands remain available.
 - **Log in**, immediately left of Settings, opens the NA Chess Hub account
   menu when signed out, offering **Account status** and **Log in to NA
   Chess Hub**. Before sign-in, **Account status** explains the free local
@@ -562,8 +564,9 @@ you are filling in.
 **Focus mode shows the table and nothing else** — no toolbar, no
 section list, no tabs, and none of the setup controls. Press **F11**, or
 the **Focus (F11)** button on the header of the table you are looking
-at. The same button then reads **Exit Focus Mode (F11)**. **Esc** leaves
-too, as does the button in the strip along the top.
+at. The same button then reads **Exit Focus Mode (F11)**. In a narrow
+section, the button shows only its fullscreen icon. **Esc** leaves too,
+as does the button in the strip along the top.
 
 Every tab except Overview offers it: Roster, Pairings, Standings, Wall
 Chart and Prizes. Where a tab shows **two** tables it has two Focus
@@ -584,9 +587,8 @@ Round 3 Pairings". Focus mode takes the round selector away with
 everything else, so that line is the only thing left telling you which
 round you are typing results into.
 
-**On the Pairings tab it also puts away the bye list and the colour-due
-legend.** Both sit under the board grid and take as much room as they
-need, so a late round with a lot of players paired out can leave you
+**On the Pairings tab it also puts away the bye list.** The list sits under
+the board grid, so a late round with a lot of players paired out can leave you
 four boards to look at above a screenful of byes — the opposite of what
 you pressed F11 for. The panel header still says how many were paired
 out, so you can see that byes exist; the roll call itself is a keystroke
@@ -1118,10 +1120,13 @@ Everything saves as you type, on whichever tab you are on.
 Each section is paired independently and has its own roster, rounds,
 standings and prizes.
 
-**Overview → Rating Limit** shows the section's advisory entry-fee settings:
-**Allow Unrated Player** and inclusive **Lower rating limit** / **Upper rating
-limit**. Checkbox changes save immediately; a typed limit saves when you press
-Enter or leave the field. Invalid bounds show an error and do not save until
+The section's **Overview** puts **Starting Board** directly below **Pairing
+Rule**. Hover over the board number to see how changes affect future rounds.
+The section's player, round and team counts appear below the editable settings.
+The **Rating Limit** group shows both advisory entry-fee bounds on one row:
+**From** 0 **to** 9999 **(inclusive)** by default. **Allow Unrated Player**
+appears below the range. Checkbox changes save immediately;
+a typed limit saves when you press Enter or leave the field. Invalid bounds show an error and do not save until
 corrected. FreePair checks the
 **Rating** used for pairing, regardless of the separate "Rating limit type"
 stored in the NA Chess Hub file. That type is preserved on save, but is not
@@ -1129,8 +1134,9 @@ displayed or used for these checks for now. Negative limits or a lower limit
 above the upper limit cannot be saved; invalid imported settings warn without
 preventing the event from opening.
 
-The **Overview** holds settings, not a player list. On **Roster**, an
-out-of-range **Rating** turns red immediately; hover to see whether it is below
+The **Overview** holds settings, not a player list. The **Roster** flags
+individual ratings instead of showing a summary above the grid.
+An out-of-range **Rating** turns red immediately; hover to see whether it is below
 or above the inclusive rating range. The tooltip notes that this is advisory
 and will not block pairing. An amber **?** beside a zero rating means an unrated
 restriction cannot be verified from that number alone. Adding or importing a
@@ -1156,11 +1162,13 @@ limits never withdraw, move or exclude anyone.
 
 - **➕ Add section** creates one. You choose the number of rounds, the
   pairing kind (Swiss or round robin) and which rating is used.
-- **🗑 Delete section…** removes one, with a confirmation that tells you
-  how many rounds and results you are about to lose.
+- **🗑 Delete section…** is also on the section's **Overview** toolbar.
+  After confirmation, it locks the section and hides it from publishing,
+  but keeps all rounds and results. Use **Undelete** to restore it, or
+  choose permanent deletion separately.
 - **Copy section** duplicates a section's setup, which is useful when an
   event has several similarly configured sections.
-- **🖥 View → Popup Windows** opens selected sections' Roster, Pairings,
+- **🖥 View → Popup Windows** opens selected sections' Roster, Byes & Withdrawals, Pairings,
   Standings, Wall Charts or Prizes in read-only windows, so you can watch
   sections side by side without extra Window buttons on each tab.
 
@@ -1268,7 +1276,7 @@ plays whom.
 Three places do it without re-pairing. Only the numbers move: the pairings,
 the colours and the results are untouched.
 
-- **The section's Pairings tab → Pairing → Renumber Round N
+- **The section's Pairings tab → Pairings menu → Renumber Round N
   Boards…** Acts on the round you are looking at, and the menu names it, so
   there is no doubt which round is about to move. It asks which board first,
   opening on the number the section is on now, with a **Use recommended**
@@ -1306,8 +1314,12 @@ Add** (or `Ctrl+A` with a section selected) to open the Add-player form.
 
 Use the **State** box beside the Roster's general **Filter** box to show
 only players with that exact two-letter state code, regardless of names
-containing the same letters. The player count shows how many match. Both
-filters can be used together and cleared independently.
+containing the same letters. Both filters can be used together and cleared
+independently.
+
+The Roster's **Rating** and **Rating2** selectors show names such as
+**USCF Regular** and **FIDE Rapid**. These display names do not change the
+rating keys saved in the `.sjson` file.
 
 Notes under the ID and rating fields name the federation or rating scale
 expected by the section. If the values are in the wrong slots, use
@@ -1563,9 +1575,10 @@ not FreePair's.
 
 **The pairing Rating value opens the matching rating profile.** For USCF- and
 FIDE-rated columns, click the number to open that player's federation profile.
-When **Use USCF post-event rating** is enabled, the USCF Rating value opens the
-player's tournament ratings page instead. If FreePair has no matching
-federation ID, the number remains plain text.
+**Use post-event rating** appears only when the primary **Rating** is set to
+USCF Regular, Quick, or Blitz (including the online versions). When enabled,
+the USCF Rating value opens the player's tournament ratings page instead.
+If FreePair has no matching federation ID, the number remains plain text.
 
 **Only national IDs are checked.** US Chess, FIDE and CFC IDs are digits
 only, so an ID carrying letters is not one of them and is never looked
@@ -1908,9 +1921,9 @@ layout because they are contact details, not pairing/scoring columns; turn
 them on when you need to work contacts from the roster. The choice is saved
 with the section.
 
-The **View** menu beside **Focus** opens the same chooser or restores the
-roster's default view. The fixed **ID**, **Name** and **Rating** columns stay
-visible; ID and Rating follow the section's slot metadata. The default layout
+Use **Restore Default** in **Optional Columns** to reset the column order and
+visibility, then click **OK** to save. The fixed **ID**, **Name** and **Rating**
+columns stay visible; ID and Rating follow the section's slot metadata. The default layout
 also enables **Title**, **State**, **Team**, **Score**, and half-, zero- and
 full-point bye columns. Optional columns with no data remain hidden unless
 **Show empty columns** is enabled.
@@ -2451,12 +2464,20 @@ much less disruptive to get the pool right first.
 
 ### Pairing a round
 
-**Pairing - Section** (⚔) on the section toolbar offers **Pair Next Round**
-for the selected section. The same actions are under **Pairing → Current Section
+When a **Due** column is visible, hover over one of its cells to see what
+the colour-due codes mean. This also works in the Pairings pop-out window.
+
+On the **Pairings** tab, **Pairing Mode** selects the engine and **Rule**
+selects the pairing format. Click **Pair Next Round** (▶) beside **Round** to pair the
+next round in the selected section, regardless of which round you are viewing.
+In a narrow window, **Pair Next Round** shows only the play icon.
+If it cannot be paired, a dialog explains why. The **Pairings** menu (⚔)
+also offers **Pair Next Round** with the same play icon (▶). The same actions
+are under **Pairing → Current Section
 [section name]** on the event toolbar; the name follows the selected section.
 To pair every section at once, use **Pairing → Pair All Sections** — see
 [Pairing every section at once](#pairing-every-section-at-once).
-**Sync Roster with NACH** is on **Pairing - Section** as well as the Roster
+**Sync Roster with NACH** is on the **Pairings** menu as well as the Roster
 tab's **Roster Update** menu, since checking for late entries is
 normally the step just before pairing. **Publish Pairing to NA Chess Hub** is
 the last item in both the section and event-level **Pairing** menus. It sits
@@ -2832,7 +2853,7 @@ name** checked, it becomes **Friday Night Quads — Mini Swiss**.
 
 Either way the players are re-seeded by rating first, because the
 round-robin schedule is built around the top seed. Generated quads and the
-Mini Swiss inherit the parent's **Use USCF post-event rating** setting, so
+Mini Swiss inherit the parent's **Use post-event rating** setting, so
 the split sections keep the same pairing rating source.
 
 ### Pairing as a round-robin
@@ -3034,14 +3055,15 @@ in either print-column list or printed preview.
 
 **Pairing → Advanced Pairing Options…** holds the two settings
 that change how a section is *paired*, rather than how it is displayed:
-**Accelerate pairings** and **Avoid pairing teammates**, each with the
-number of opening rounds it covers.
+**Accelerate pairings** and **Avoid pairing teammates**. Set **for the first**
+to the number of opening rounds each option should cover.
 
 These are per-section, and they used to share a window with the column
 layout above, which made it easy to miss that one applies to the section
 in front of you and the other applies to every section. They are now two
 menu entries.
 
+The first note below these controls explains when they lock.
 **The on/off switches lock once round 1 is paired.** Both change what
 round 1 does, so switching either one on afterwards would describe a
 tournament that had not been run. The round windows stay adjustable
@@ -3411,6 +3433,13 @@ not included in the heading. It used to be a tab of its own; it moved because
 it is a short list you consult while working on the roster, and having it
 elsewhere meant leaving the roster to answer a question about the roster.
 
+Use the panel's **State** box to filter by the player's exact two-letter state
+code. It works alongside the panel's text search and does not filter the roster.
+
+To open the list separately, choose **View → Popup Windows → Byes & Withdrawals**
+and select the sections you want. Each section opens in a read-only window that
+updates as you make changes in the main window.
+
 - **Half-point byes** are requested in advance by the player. Record them
   and the player is withheld from that round's pairing pool.
 - **Full-point byes** are assigned by FreePair when a section has an odd
@@ -3592,8 +3621,8 @@ including both upcoming requests and byes already awarded in paired rounds.
 An awarded bye stays visible even if its original request no longer appears
 in the event file. Check these columns against your written list at a glance.
 
-**Show pending pairings** is on by default in both **Standings** and
-**Wall Chart**. It shows the assigned opponent and colour as soon as a
+**Show pending pairings**, after **Print** on the **Standings** and
+**Wall Chart** toolbars, is on by default. It shows the assigned opponent and colour as soon as a
 round is paired, before results are complete. For example, `?7B` means
 the player has Black against opponent 7 in a pending round; the `?` is
 not a result or an awarded score. In Standings, 7 is the opponent's
@@ -3986,6 +4015,12 @@ of the combined report, not the separate team page. With no saved choice,
 existing printed layouts stay the same (the roster follows its section's
 optional columns). Page options and grid and print fonts can be adjusted
 independently, which is useful when a wall chart is one column too wide.
+
+Pairing sheets start at a fixed 12 pt with **Fit the text to the page
+automatically** off, so long lists can continue onto another page instead
+of shrinking. Choose the font size in **Page setup**, or turn automatic
+fitting on if you prefer it. A saved choice is kept; **Reset to default**
+restores the fixed size.
 
 ### The colour-due legend prints only when it explains something
 
@@ -5316,8 +5351,8 @@ without a NACH event ID get no public event QR.
 Roster, prizes, byes and the crosstable do not carry the event QR. Those are
 your documents rather than the ones players crowd around.
 
-**View → Popup Windows** shows Roster, Pairings, Standings, Wall Charts and
-Prizes without QR codes; those remain available on printed reports.
+**View → Popup Windows** shows Roster, Byes & Withdrawals, Pairings, Standings,
+Wall Charts and Prizes without QR codes; those remain available on printed reports.
 
 ---
 
@@ -6691,7 +6726,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.170.20261206**. It is updated whenever a
+This guide describes FreePair **v0.171.20261206**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
