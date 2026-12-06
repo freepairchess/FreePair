@@ -1662,6 +1662,13 @@ that increase the number of players getting their due colour.
 - **No prior actual games** (all byes / forfeits) → due colour is
   **neither**; either may be assigned.
 
+When two players have only had byes, reversing their colours does not
+deny either player a due colour. FreePair gives White to the higher-rated
+player when their ratings differ and neither has any colour history.
+SwissSys can choose the reverse on the same board without violating this
+rule. The higher-rank tiebreak in [29E4](#rule-29e4) awards a **due**
+colour; it does not make White due when neither player has played.
+
 Forfeit-game colours **do not** count in deciding due colour
 ([29E1](#rule-29e1)).
 

@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.169.20261205**
+**Applies to FreePair v0.170.20261206**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -301,6 +301,14 @@ The controls at the right-hand end of the same row include:
 | Local events | Free | Up to **20 players** and **4 rounds**; add players manually or import a CSV roster. No login needed. |
 | Events on NA Chess Hub | Free | Event organizers and delegated tournament directors can pair their events for free after logging in when the roster is hosted on NA Chess Hub. Open through **My Events on NA Chess Hub…**, **My Events Saved on NA Chess Hub…**, or reopen a locally saved SJSON file. For a local file, FreePair checks the event ID, the account's director role, and Hub roster access online; the ID, passcode, or player registration alone does not grant access. No local size limit once verified. |
 | Other events | Membership | To pair other NA Chess Hub events, events from external registration sites, or local events above the free limits, a tournament director must log in with an active membership. FreePair must verify the signed entitlement. Select **Purchase membership** in the dialog to open the membership page. |
+
+If the local limit blocks pairing while you are signed out, **Using FreePair**
+offers **Sign in to NA Chess Hub** right in the access dialog. Finish signing in
+in your browser, then retry pairing; FreePair checks your director role and
+the Hub roster online before allowing unlimited organizer pairing. If NA Chess
+Hub rejects a saved sign-in, FreePair removes it from the signed-in display
+and offers sign-in again. A passcode rejection or lack of access to one event
+does not sign you out.
 
 To log in, select **Log in** to the left of Settings, choose **Log in to
 NA Chess Hub**, and finish signing in through your browser. Clicking **Log in**
@@ -1965,6 +1973,13 @@ the list you are. The **#** column renumbers itself with the sort, so
 sorting by state and reading the first and last **#** of a run tells you
 how many players are from that state — no counting rows with a finger.
 
+Click a column heading to sort the roster by that field; click again to
+reverse the direction. If you then edit a player (for example, add a team
+name), the roster keeps your chosen column and direction instead of jumping
+back to its starting order, even briefly. The same player stays selected,
+not whichever player happens to occupy the old row position. Changing the
+field you sorted by moves that player to the right place in the updated order.
+
 Because it only ever describes the current order, it cannot be sorted by
 and it is not printed on any report.
 
@@ -2950,7 +2965,9 @@ bring back the Board and combined player blocks with Title, Rating, Score,
 Color History and Due, followed by the result selector, result-attribution
 columns and Pairing Rule at the end.
 
-Each layout has two independently saved switches, both checked by default:
+Each layout has two independently saved switches. Same columns for both
+players is checked by default on screen and in print; Mirror display
+columns is checked on screen but off on a new printed pairing sheet:
 
 - **Same columns for both players** shows one choice per paired field:
   Rating, Title, Name, Player (combined), Pairing #, Team, Color History,
@@ -2980,12 +2997,15 @@ Rating** control their own side independently. Renaming a linked field
 shares the custom header too; clearing it restores each side's default
 header.
 
-**Restore Default** resets that layout and checks both switches again;
+**Restore Default** resets that layout to its own defaults;
 **Restore default columns** does the same in the print-only picker. Neither
 changes the other layout. The board column is labeled **Board** on screen and
 in print by default; in the PDF it uses only enough width for its heading or
 longest board number, leaving more room for player names. The printed default
-shows Board, write-in result boxes and combined player blocks containing
+prints **Board → Result (White) → White Player → Result (Black) → Black Player**,
+with all table text (including Board numbers) in bold, following the
+SwissSys-style score sheet. The
+combined player blocks contain
 Title, Rating, Color History, Due Color and Score. Pairing #, Team, separate
 Name and the central result selector start hidden. Saved custom print layouts
 keep their existing choices.
@@ -2996,7 +3016,7 @@ sets them up that way:
 - **On screen** the **Result / Score Selector** is shown. That is the
   dropdown you enter results with.
 - **On paper** the two **write-in** columns are shown instead — a blank
-  box flanking each player, for the scorer to fill in by hand. The
+  box before each player, for the scorer to fill in by hand. The
   selector is left off, because on a blank sheet it prints a third,
   empty result column that belongs to neither side.
 
@@ -4946,6 +4966,10 @@ still count as two instances. There is no takeover button or account-login step.
 Ownership renews every ten seconds with a thirty-second lease. During a NACH
 deployment, IIS reset, reboot, or other temporary outage, FreePair retries
 connection and scoreboard publication automatically while sharing remains on.
+If one ownership heartbeat fails temporarily, FreePair shows a retrying status
+near the scoreboard sharing controls and an informational message at the bottom
+right, not an error or warning banner. The status clears when the connection
+recovers; a failure that actually stops sharing is still reported as an error.
 It retries transient failures and a busy event with the same proposed run ID;
 when NACH retires the run or replaces its session identity, FreePair establishes
 the appropriate fresh generation and rebuilds
@@ -5718,19 +5742,28 @@ Turn the alerts on or off, and set how often they run, under
 **⚙ Settings → NA Chess Hub → Alert when NA Chess Hub roster has updates
 to sync**.
 
-**This one is the default new events start with, and each event can
-answer for itself.** The same setting, under the same name, is on every
-event's **Online** tab once that event has its NA Chess Hub credentials.
-An event that has never been asked follows what you set here; tick or
-untick it on the event and that event has an answer of its own. It takes
-effect immediately — turn it off and the checking stops there and then.
+**NAChessHub Roster Sync Alert** is off by default, including after
+**Restore app defaults**. Turn it on to check for roster updates in the
+background; an already saved choice is preserved. The control is part of the **Sections** heading and
+section-count area, with a switch at the right. The bell icon in each
+section's shortcut row turns the same alerts on or off — it does not change
+just that section. A ringing
+bell means alerts are on; a muted bell means they are off. Your choice
+persists across events. Without an event ID, the label and switch are
+hidden. With an ID but no upload passcode, the switch is off and
+disabled; hovering explains the missing passcode. With both, it is enabled and
+reflects your app-wide preference. The section bell also needs both credentials.
+Click **Sections** to toggle all sections, or use the up and down arrows
+beside the heading to collapse or expand them explicitly. An invalid
+passcode or an unavailable Hub can still prevent a check
+from succeeding; entering credentials alone does not verify them.
 
-That is worth having because the right answer differs between events you
-run from the same machine. A club night whose roster is settled before
-the doors open has nothing to watch for. A scholastic weekend still
-taking entries at the desk has every reason to check.
+These are **read-only update alerts**, not automatic roster changes.
+The separate **Check NA Chess Hub for roster and bye changes before
+pairing** choice on the event's Online tab still controls the prompt
+before pairing and can be overridden by each section.
 
-**How often it checks is not per event.** The interval stays here,
+**How often it checks** stays in Settings,
 because it describes your network and the load put on somebody else's
 service, neither of which changes from one event to the next.
 
@@ -6506,9 +6539,13 @@ is a temporary preview until you choose **Keep theme**. **Close**, the
 window's **X**, and Escape discard any unkept theme preview without
 undoing other preferences you changed.
 
+Dialogs stay within the usable screen area, even at high display scaling.
+Settings and Share have scrollable content while their bottom Close controls
+remain in view.
+
 Preferences are saved per user. On Windows the file is
 `%APPDATA%\FreePair\settings.json`.
-**Restore app defaults** at the bottom of Settings asks for confirmation, then
+**Restore app defaults**, next to **Close** at the bottom of Settings, asks for confirmation, then
 replaces saved preferences with the shipped defaults. This clears customized
 columns, printing, fonts, theme, folder choices, recent-file history and saved
 venue Wi-Fi details. It also drops any display preferences adopted from an
@@ -6524,8 +6561,8 @@ They are split across tabs:
 - **Pairing** — pairing-engine behaviour, re-showing the pairing-engine
   notice, and the USCF and FIDE engine binaries. The binaries are
   bundled with the installer and normally need no attention.
-- **Display** — theme, the size of app text and grid text, and
-  ASCII-only output for printing.
+- **Display** — theme, Windows DPI scaling, the size of app text and grid
+  text, and ASCII-only output for printing.
 - **NA Chess Hub** — publishing defaults, the NA Chess Hub address, and the
   service used to verify IDs and ratings.
 - **Updates** — update checks, the release channel, your current
@@ -6566,6 +6603,24 @@ setting changes:
 - **Rose Quartz** — soft rose with berry accents; always **Light**.
 - **Midnight** — navy and slate with cyan accents; always **Dark**.
 - **Pine** — green-charcoal with jade accents; always **Dark**.
+
+On Windows, **Settings → Display → Override Windows DPI scaling** is on by
+default. FreePair keeps its window content near 100% physical size even if
+Windows is set to 125% or 150%, leaving more room for pairing grids on a
+1920×1080 display. Text and controls will be smaller; turn it off if you
+prefer Windows' larger, more readable scaling. This app preference does
+not change Windows settings or exported PDFs, and takes effect after
+**restarting FreePair**. Window frames and Windows-owned menus can still
+follow Windows scaling; FreePair's own popup menus keep their text in step
+with the app. On macOS and Linux, FreePair continues to follow the desktop's
+normal display scaling.
+
+New installations start with **App text** and **grid text** at **16 pt**.
+Existing saved font sizes remain as chosen. Grid text is a separate setting
+controlled by each grid's **A- / A+** buttons and does not change when you
+adjust App text under **Settings → Display**. Event and section toolbar
+buttons are the same height and make room for the larger text without
+cutting off letters; their menus use the same App text size.
 
 Every tab here changes something. The keyboard-shortcut reference card
 used to be a tab too, and has moved to **Help → Keyboard Shortcuts**,
@@ -6636,7 +6691,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.169.20261205**. It is updated whenever a
+This guide describes FreePair **v0.170.20261206**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
