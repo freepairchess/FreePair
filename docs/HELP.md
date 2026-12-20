@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.171.20261206**
+**Applies to FreePair v0.172.20261220**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -5901,9 +5901,9 @@ The Settings option to prompt for this backup runs when you exit FreePair with a
 open event. **Close** itself stays local and immediate; use **Save**
 if you want to push a cloud backup before closing the event.
 
-Optionally the copy can carry your display settings — theme, fonts, score
-style, column choices, filters and pop-out window positions — so the
-event looks and prints the same on another machine.
+Your app-wide display preferences, such as theme, fonts and pairing columns,
+stay on this computer. FreePair ignores display preferences embedded in older
+event files and leaves them out the next time it saves those files.
 
 ---
 
@@ -6583,9 +6583,8 @@ Preferences are saved per user. On Windows the file is
 **Restore app defaults**, next to **Close** at the bottom of Settings, asks for confirmation, then
 replaces saved preferences with the shipped defaults. This clears customized
 columns, printing, fonts, theme, folder choices, recent-file history and saved
-venue Wi-Fi details. It also drops any display preferences adopted from an
-event for this session. Event files and the separately stored NA Chess Hub
-sign-in are not deleted. Cancel leaves your preferences unchanged.
+venue Wi-Fi details. Event files and the separately stored NA Chess Hub sign-in
+are not deleted. Cancel leaves your preferences unchanged.
 Settings controls and the open event's pairing layouts refresh immediately;
 restart FreePair afterward to refresh other open windows and background services.
 
@@ -6726,7 +6725,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.171.20261206**. It is updated whenever a
+This guide describes FreePair **v0.172.20261220**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
