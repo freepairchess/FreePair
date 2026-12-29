@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.172.20261220**
+**Applies to FreePair v0.173.20261229**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -3464,16 +3464,26 @@ rest of the screen for context.
 **A zero-point bye is one round; withdrawing is the rest of the event.**
 For the last round the two amount to the same thing, and FreePair pairs
 them identically — the player stays in the record and is not paired. They
-differ earlier on: give somebody a zero-point bye in round 2 and they are
-paired again in round 3 as normal, whereas a withdrawal keeps them out
-until you reinstate them.
+differ earlier on: a zero-point bye in round 2 leaves the player eligible
+for round 3, whereas a withdrawal keeps them out until you reinstate them.
 
-FreePair also works out who has withdrawn from the shape of the
-crosstable, for files that do not carry the marking — a player who
-played and has been absent ever since. **Coming back ends it**: a player
-who missed a round and then played again is not withdrawn, however the
-missed round was recorded. Only an absence that runs to the last scored
-round counts.
+After you record a forfeit, FreePair offers **Withdraw** or **Keep in event**
+for the player who forfeited. For a double forfeit, choose separately for
+each player. **Cancel** leaves the result saved and defers the decision;
+before pairing, **Review forfeits** lists any decisions still outstanding in
+the sections you're about to pair. **Keep in event** is remembered for that
+forfeit, even after reopening the file.
+
+A withdrawal from this prompt leaves existing pairings and results alone.
+As later rounds are paired, the withdrawn player receives zero-point byes
+except for any already approved half-point byes. You can reinstate the player
+from the Roster without having to clear future zero-point bye requests.
+
+FreePair shows **Withdrawn** only when a withdrawal was explicitly recorded.
+Zero-point byes and missed rounds never mark a player as withdrawn. Older
+SwissSys files without a saved withdrawal flag keep their bye and result
+history, but FreePair no longer guesses who withdrew. If a player really
+left the event, mark them withdrawn on the **Roster** tab.
 
 **Roster** and **Standings** show a red **Withdrawn** label beside the
 player's name, even before the next round is paired. This remains visible
@@ -6725,7 +6735,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.172.20261220**. It is updated whenever a
+This guide describes FreePair **v0.173.20261229**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
