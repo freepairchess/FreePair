@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.173.20261229**
+**Applies to FreePair v0.174.20261229**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -3468,11 +3468,12 @@ differ earlier on: a zero-point bye in round 2 leaves the player eligible
 for round 3, whereas a withdrawal keeps them out until you reinstate them.
 
 After you record a forfeit, FreePair offers **Withdraw** or **Keep in event**
-for the player who forfeited. For a double forfeit, choose separately for
-each player. **Cancel** leaves the result saved and defers the decision;
-before pairing, **Review forfeits** lists any decisions still outstanding in
-the sections you're about to pair. **Keep in event** is remembered for that
-forfeit, even after reopening the file.
+for the player who forfeited. **Withdraw** is the primary action and the
+default for Enter. A double forfeit opens the same prompt twice, for White
+first and then Black. **Cancel** leaves the result and any decisions already
+made in place and defers the rest. Before pairing, FreePair offers to review
+outstanding forfeits in the sections you're about to pair. **Keep in event**
+is remembered for that forfeit, even after reopening the file.
 
 A withdrawal from this prompt leaves existing pairings and results alone.
 As later rounds are paired, the withdrawn player receives zero-point byes
@@ -3490,8 +3491,17 @@ player's name, even before the next round is paired. This remains visible
 when the Roster's separate Status column is off screen and does not rely
 on an empty future-round cell as the only indication.
 
+To reinstate a player, open **Edit player** and clear **Withdrawn** on either
+**Required** or **Bye Requests**. Both tabs show the same status. While the
+box is checked, existing bye requests and already-paired byes are visible
+but read-only. Clearing it lets you change byes in the same form. **Save**
+reinstates the player and applies the edits; **Cancel** leaves them withdrawn
+and keeps their byes unchanged.
+
 Byes are shown on the Roster, on the Pairings tab with a count, and on
-the Standings, so a bye is hard to miss.
+the Standings, so a bye is hard to miss. In Pairings, the preview, and the
+bye lists and reports, **0-Point Bye (Withdrawn)** distinguishes a bye
+recorded because of a withdrawal from a requested zero-point bye.
 
 **Double-click any bye to edit that player's bye requests.** It works in
 both lists — the Byes & Withdrawals panel on the Roster, and Byes this
@@ -6735,7 +6745,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.173.20261229**. It is updated whenever a
+This guide describes FreePair **v0.174.20261229**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
