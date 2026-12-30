@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.174.20261229**
+**Applies to FreePair v0.175.20261229**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -5550,6 +5550,11 @@ never shows them to you.
 pairings, results and standings are all recorded in the ordinary way, so
 the event carries on there as you would expect and pairing is unaffected.
 
+FreePair saves player records in pair-number order for SwissSys without
+changing the numbers or results. If a copy saved by SwissSys already has
+incorrect opponents, go back to the intact FreePair file and save it again
+before opening it in SwissSys. Saving the damaged copy does not repair it.
+
 **What does not travel is the part FreePair added.** A few things have no
 standard place in the format — your decision log, accelerated-pairing
 settings, display preferences and similar — so FreePair records them
@@ -6745,7 +6750,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.174.20261229**. It is updated whenever a
+This guide describes FreePair **v0.175.20261229**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
