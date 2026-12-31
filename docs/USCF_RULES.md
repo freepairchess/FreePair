@@ -155,13 +155,13 @@ Click any rule number to jump to the full entry.
 | [29E4b](#rule-29e4b) | Variation: alternating priority | **planned** | — | — |
 | [29E4c](#rule-29e4c) | Variation: priority based on lot (last round) | **TD discretion** | — | — |
 | [29E4d](#rule-29e4d) | Variation: priority based on rank (old rule) | **deferred** | — | — |
-| [29E5](#rule-29e5) | Colors vs. ratings (umbrella) | **partial** | 80/200 caps enforced in `IsRatingCapCompliant` + colour-only floater selection; colour interchanges gated off | `29E5` |
+| [29E5](#rule-29e5) | Colors vs. ratings (umbrella) | **partial** | 80/200 caps for colour transpositions and floater alternatives; limited 200-point interchange | `29E5`, `29E5d` |
 | [29E5a](#rule-29e5a) | **The 80-point rule** | **enforced** | `IsRatingCapCompliant` + colour-only floater selection | `29E5a` |
 | [29E5b](#rule-29e5b) | **The 200-point rule** | **enforced** | `IsRatingCapCompliant` + colour-only floater selection | `29E5b` |
 | [29E5b1](#rule-29e5b1) | Variation: 200pt for two-extra-blacks | **planned** | — | — |
 | [29E5c](#rule-29e5c) | Evaluating transpositions (smaller of two diffs) | **enforced** | `IsRatingCapCompliant` | `29E5c` |
-| [29E5d](#rule-29e5d) | Evaluating interchanges (one diff; prefer transposition) | **partial** | `TryReduceColorConflicts` two-pass (interchange pass gated off; rematch interchange live) | — |
-| [29E5e](#rule-29e5e) | Comparing transpositions to interchanges | **partial** | interchange pass gated off | — |
+| [29E5d](#rule-29e5d) | Evaluating interchanges (one diff; prefer transposition) | **partial** | One direct colour interchange as a last resort in a settled equal-score group; rematch interchanges are separate | `29E5d` |
+| [29E5e](#rule-29e5e) | Comparing transpositions to interchanges | **partial** | Adequate within-half transpositions take priority; no general comparison of rating costs | `29E5d` |
 | [29E5f](#rule-29e5f) | Colors in a series (no three in a row) | **partial** | `TopGetsWhite` (no hard cap; alternation only) | — |
 | [29E5f1](#rule-29e5f1) | Variation: last-round exception | **TD discretion** | — | — |
 | [29E5g](#rule-29e5g) | Unrateds and color switches (exempt from 80/200) | **enforced** | `IsRatingCapCompliant` + colour-only floater selection | `29E5g` |
@@ -942,8 +942,8 @@ a player who has previously taken or committed to a half-point bye,
 no-show forfeit win**. The rule book's TD TIP again warns TDs to
 verify their software enforces this.
 
-**FreePair coverage today.** Implemented in the `UscfPairer.PairRoundN`
-bye picker. The preferred tiers exclude every prior-bye holder via
+**FreePair coverage today.** The early and last-group bye pickers both
+exclude prior-bye holders from their preferred tiers via
 `HadAnyBye` (prior full-point bye, forfeit win, **taken** half-point
 bye in round history, or TD-scheduled bye); `HasTakenHalfPointBye`
 closes the gap where a half-point bye recorded in a played round was
@@ -951,9 +951,9 @@ previously invisible (only scheduled byes were checked). The escape
 clause is explicit: when no never-byed player remains, the bye falls
 to the lowest-rated half-point-bye holder, still excluding 28L3
 ineligibles (no second full-point bye, no forfeit-win holder). The
-annotation distinguishes the normal case from the escape case. The
-change is corpus-neutral (no corpus round byes a half-point-bye
-holder); the escape path is covered by unit tests.
+last-group annotation distinguishes the normal case from the escape
+case. Tests cover both the preference and the escape, including when
+the early picker must replace a player who already had a full-point bye.
 
 **See also.** [22C6](#rule-22c6) (identical text under chapter 22),
 [28L3](#rule-28l3) (the other half of ineligibility).
@@ -1826,8 +1826,8 @@ not opponent-gap minimisation.
 Necessary rematch/constraint escapes are not capped. The unrated exemption
 ([29E5g](#rule-29e5g)) and the existing flexible exemption for within-pool
 cycles of length ≥3 remain in place. The broader family is still partial:
-colour-driven interchanges remain gated off ([29E5d](#rule-29e5d)), and
-no [29E5h](#rule-29e5h) cap-disabling setting is implemented.
+colour-driven interchanges are limited to the last-resort case in
+[29E5d](#rule-29e5d), and no [29E5h](#rule-29e5h) cap-disabling setting is implemented.
 
 **Annotation today.** `ColorConflictReduction`, `UscfRule: "29E5"`
 (Phase B narrowed from the chapter umbrella `"29E"`), and
@@ -1904,6 +1904,8 @@ or on the next opponent does not enlarge that floater budget. Eligibility
 is checked before the complete-, partial-relief and cross-group selection
 branches; their existing improvement thresholds are unchanged. The
 [29E5g](#rule-29e5g) unrated exemption still applies.
+The same inclusive limit applies to a qualifying [29E5d](#rule-29e5d)
+interchange, using the direct rating difference of the exchanged players.
 
 **See also.** [29E5a](#rule-29e5a) (80pt sibling),
 [29E5b1](#rule-29e5b1) (variation),
@@ -1968,8 +1970,7 @@ Neither calculation minimises the rating gap between eventual opponents.
 
 ### Rule 29E5d — Evaluating interchanges  <a id="rule-29e5d"></a>
 
-**Status.** **TD discretion** — implemented but **gated off by default** (no corpus
-delta when enabled — see below)
+**Status.** **partial** — one direct interchange for serious unresolved colour claims
 
 **Plain statement.** For an **interchange**, the TD considers only
 **one** rating difference (not the smaller-of-two from
@@ -1986,29 +1987,24 @@ possible.**
 **FreePair coverage today.** `TryCrossHalfInterchange` is called
 only when no bottom-half-only transposition resolves the rematch
 constraint — which honours the "interchange last" preference for
-rematch-driven swaps. For **colour-driven** swaps, the colour
-reducer (`TryReduceColorConflicts`) now contains a full two-pass
-implementation: pass 1 enumerates bottom-half transpositions
-(preferred), pass 2 enumerates cross-half interchanges, and the
-`ColorInterchangeReduction` annotation cites this rule with a
-clickable deep link in the "Why this pairing?" dialog. **Pass 2 is
-gated off by default** (`EnableCrossHalfInterchangePass = false` in
-`UscfPairer.cs`). A full-corpus A/B showed enabling it is a
-**net -3 regression**: on the sections where it fires, SwissSys
-*tolerates* the residual colour conflict rather than interchanging
-across the half boundary (consistent with the "interchanges catch
-players by surprise / last resort" wording above). The machinery,
-annotation, and unit tests ship so the path is ready the moment a
-SwissSys-faithful discriminator for "take the interchange vs
-tolerate the conflict" is established; until then the engine
-under-applies this rule deliberately rather than diverge from
-SwissSys.
+rematch-driven swaps. For **colour-driven** swaps, FreePair first tries
+within-half transpositions. If the result still denies at least two
+strong or absolute colour claims, it may exchange one pair of players
+across the halves in an equal-score group with no incoming floater.
+The direct rating difference must be at most 200 points, subject to
+[29E5g](#rule-29e5g). The resulting slide must honour every colour claim,
+avoid third consecutive colours, and respect pairing constraints.
+FreePair takes the qualifying exchange with the smallest rating difference.
+It applies the change only after choosing the round's floaters, and
+leaves any group changed by rematch repair alone. "Why this pairing?"
+cites 29E5d. Mild-only and multi-exchange colour improvements are not
+covered by this policy.
 
 ---
 
 ### Rule 29E5e — Comparing transpositions to interchanges  <a id="rule-29e5e"></a>
 
-**Status.** **partial** — blocked on the gated cross-half interchange pass
+**Status.** **partial** — adequate transpositions take priority
 
 **Plain statement.** **Decision rule:**
 
@@ -2044,10 +2040,10 @@ SwissSys.
 > it's smaller.
 > Final pairings: `1870-2050` and `1750-1850`.
 
-**FreePair coverage today.** Not enforced — the transposition /
-interchange preference is hard-coded (transposition first for
-rematch, no interchanges for colour) rather than rule-derived.
-Phase C will implement the proper decision tree.
+**FreePair coverage today.** An adequate within-half transposition keeps
+priority. The limited [29E5d](#rule-29e5d) interchange can clear serious
+claims left unresolved; FreePair does not otherwise compare rating costs
+between similarly effective transpositions and interchanges.
 
 ---
 
@@ -2079,10 +2075,11 @@ rule-book escape clauses fall out naturally:
   natural pairing wins on the disturbance dimension and the
   3-in-a-row is accepted with an explicit annotation.
 
-When the cap binds and the natural pairing changes, the engine
-selects the transposition that avoids the 3-in-a-row. When no
-such transposition exists, the natural pairing is kept and
-annotated so the TD can see exactly why.
+When a within-group transposition won't remove the forced streak,
+the engine can try a different floater within the 80/200-point limits.
+It checks the completed round for fewer actual streaks, no worse
+colour denials or score gaps, and an unchanged bye. If no checked
+alternative qualifies, the usual pairing and its explanation stay.
 
 **Annotation today.** Two paths:
 * `ColorStreakAbsolute` (citing `"29E5f"`) when the engine

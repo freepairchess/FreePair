@@ -1,6 +1,6 @@
 # FreePair user guide
 
-**Applies to FreePair v0.175.20261229**
+**Applies to FreePair v0.176.20261231**
 
 FreePair is a chess tournament pairing program for tournament directors.
 It opens and saves `.sjson` event files, pairs Swiss and round-robin
@@ -3168,12 +3168,27 @@ This is neither a ban on a top-rated player floating nor an attempt to
 minimise the rating gap between opponents. There is no new setting to
 turn these limits off.
 
+**Why two USCF players in the same rating half may meet.** FreePair tries
+to fix colour conflicts without moving anyone across the rating halves.
+If that still leaves at least two strong colour claims unmet in an
+equal-score group with no incoming floater, FreePair may exchange one
+player from each half. The exchanged players must be within **200 rating
+points** of each other (or one must be unrated), and the new pairing must
+honour all due colours without creating a rematch or breaking other
+pairing constraints. This does not change who floats or who gets a bye.
+"Why this pairing?" cites **USCF 29E5d** when this happens.
+
 **When the nominal floater opponent is a rematch.** FreePair also checks
 the actual resulting pairing before accepting a serious colour conflict.
 It may choose a different floater within the same rating limits when the
 complete alternative round is legal, keeps the same bye, does not enlarge
 the score gaps, and reduces colour damage without adding third consecutive
 colours. A forbidden nominal opponent alone is not a reason to switch.
+
+**When the usual floater would force a third consecutive colour.** FreePair
+can try a different floater within the same rating limits. It uses that
+alternative only if the whole round has fewer colour streaks without making
+colour preferences or score gaps worse, and the same player gets the bye.
 
 **Equal colour claims can depend on an earlier round.** When equally
 scoring players have equal colour balances and the same most recent
@@ -3444,7 +3459,9 @@ updates as you make changes in the main window.
   and the player is withheld from that round's pairing pool.
 - **Full-point byes** are assigned by FreePair when a section has an odd
   number of players. The rules decide who receives one; a player who has
-  already had a full-point bye will not normally get another. Separately,
+  already had a full-point bye will not normally get another. Among
+  players with the same score, FreePair prefers someone who hasn't had a
+  bye over someone who already took a half-point bye. Separately,
   a TD can explicitly grant an exceptional full-point bye; this is a
   director-controlled award, not an ordinary player entitlement or the
   automatic odd-player allocation.
@@ -6750,7 +6767,7 @@ answerable in minutes.
 
 ## About this guide
 
-This guide describes FreePair **v0.175.20261229**. It is updated whenever a
+This guide describes FreePair **v0.176.20261231**. It is updated whenever a
 change affects what you see or do.
 
 The copy that ships with the app is the one that matches your installed
